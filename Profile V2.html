@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Balaguravareddy Reddy Duggireddy – SAP Technology Architect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #1a4d8f;
+      --primary-dark: #12345f;
+      --accent: #d4a017;
+      --bg: #f5f7fb;
+      --text: #222222;
+      --muted: #666666;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #e4ecff;
+      font-size: 0.95rem;
+    }
+
+    nav ul li a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #e0e7ff;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    .hero-quote {
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+      color: #dbe4ff;
+      border-left: 3px solid rgba(255, 255, 255, 0.5);
+      padding-left: 0.75rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #e4ecff;
+      margin-bottom: 0.75rem;
+    }
+
+    main {
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px solid #dde3f0;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2.section-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2.section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 40%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+    }
+
+    .section-intro {
+      max-width: 750px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 0.9rem;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e1e6f2;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .card small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    ul li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    blockquote {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-left: 3px solid var(--primary);
+      padding-left: 0.75rem;
+      margin: 0.6rem 0;
+    }
+
+    .timeline {
+      border-left: 2px solid #d0d7ea;
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 1.3rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.35rem;
+      top: 0.25rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .timeline-item h3 {
+      font-size: 1rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-item small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-list p {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-list span {
+      font-weight: 600;
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd3e6;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #9ca3af;
+      padding: 1.2rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    footer a {
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Balaguravareddy R. Duggireddy</div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">SAP Technology Architect – BW/4HANA, ABAP, CDS, Datasphere</h1>
+          <p class="hero-subtitle">
+            18+ years of building scalable, high‑performance analytics across Procurement, Finance, and Supply Chain.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">SAP BW/4HANA</span>
+            <span class="badge">ABAP & AMDP</span>
+            <span class="badge">CDS Views</span>
+            <span class="badge">Datasphere</span>
+            <span class="badge">Procurement & Finance</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+          <p class="hero-quote">
+            “Experienced SAP Technology Architect with over 18+ years of expertise in SAP BW ABAP, CDS Views, HANA,
+            Datasphere, specializing in delivering scalable and high-performance solutions across Procurement and Finance
+            modules in S/4HANA environments.”
+          </p>
+        </div>
+        <div>
+          <div class="hero-card">
+            <h3>Current Focus</h3>
+            <p>
+              Designing robust BW/4HANA and CDS‑based architectures, integrating Ariba SLP and MDGS, and enabling
+              real‑time analytics for Procurement and Finance.
+            </p>
+            <p>
+              Recognized for independent, precise, and target‑oriented work style with consistently high quality and
+              reliability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- About -->
+      <section id="about">
+        <h2 class="section-title">About</h2>
+        <p class="section-intro">
+          I am a seasoned SAP Technology Architect with deep expertise in SAP BW/4HANA, ABAP, CDS Views, HANA, and
+          Datasphere. I specialize in designing and implementing enterprise‑grade data and analytics solutions in
+          S/4HANA environments, with a strong focus on Procurement and Finance. I enjoy translating business
+          requirements into scalable data models, ensuring performance, data quality, and long‑term maintainability.
+        </p>
+        <blockquote>
+          “His logical and analytical thinking processes enabled him to find independent, balanced and correct solutions
+          for complex problems. He always worked using his own initiative and completely identified with his
+          responsibilities and our company at all times.”
+        </blockquote>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>SAP & Technical</h3>
+            <ul>
+              <li>SAP BW/BW4HANA data modelling, ADSOs, multi‑layered architectures</li>
+              <li>ABAP & AMDP – complex transformations, Start/End routines, performance tuning</li>
+              <li>Core Data Services (CDS) Views – real‑time analytics, Fiori annotations, associations</li>
+              <li>SAP HANA – SQL, modelling, optimization</li>
+              <li>SAP Datasphere – data replication, models, analytical views</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Analytics & Functional</h3>
+            <ul>
+              <li>Embedded Analytics, SAC, BEx reporting</li>
+              <li>Procurement analytics – Ariba SLP, supplier lifecycle, KPIs</li>
+              <li>Finance analytics – FI, GL, PCA, open items, scorecards</li>
+              <li>Master Data – MDGS integration and reporting</li>
+              <li>Industries: Pharma, Semiconductor, Oil & Gas, Retail, Logistics, Insurance</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Architecture & Leadership</h3>
+            <ul>
+              <li>Solution architecture and governance for BW and CDS landscapes</li>
+              <li>Project estimation, planning, and delivery ownership</li>
+              <li>Workshops with business stakeholders and sponsors</li>
+              <li>Mentoring and guiding 5–6 member teams</li>
+              <li>Stabilizing complex BI environments and improving performance</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="section-title">Key Projects</h2>
+        <p class="section-intro">
+          A selection of projects that demonstrate my experience in complex BW/4HANA architectures, CDS‑based
+          analytics, and large‑scale transformations in Procurement and Finance.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ariba SLP & MDGS → BW Integration</h3>
+            <h4>BW Architect / Solution Architect – Pharma</h4>
+            <small>Ariba SLP → BW and MDGS → BW integration</small>
+            <ul>
+              <li>Defined integration architecture between Ariba, MDGS, and BW.</li>
+              <li>Designed and built 50+ ADSOs with complex transformation logic.</li>
+              <li>Delivered 14 analytical reports for Procurement and Master Data KPIs.</li>
+              <li>Implemented multi‑layer business rules, delta logic, and error‑handling frameworks.</li>
+              <li>Owned overall solution architecture and data modelling strategy.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Novartis / Sandoz Spinoff – Reporting Unit Redesign</h3>
+            <h4>Architect / Developer – Procurement & FI</h4>
+            <small>8‑digit to 5‑digit reporting unit transition</small>
+            <ul>
+              <li>Performed end‑to‑end impact assessment on existing BW models.</li>
+              <li>Assessed impact on 25+ Procurement reports and adjusted 10+ ADSOs.</li>
+              <li>Modified control tables for new reporting unit mapping.</li>
+              <li>Implemented complex Start and End routines while preserving historical data.</li>
+              <li>Ensured consistency, data quality, and backward compatibility.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>CDS Views for Procurement Analytics</h3>
+            <h4>ABAP / CDS Developer</h4>
+            <small>Real‑time supplier and procurement reporting</small>
+            <ul>
+              <li>Designed CDS views for supplier onboarding and approval tracking.</li>
+              <li>Used Fiori Elements annotations for intuitive KPI dashboards.</li>
+              <li>Optimized CDS performance using associations, path expressions, and filters.</li>
+              <li>Collaborated with functional teams to build semantic data models.</li>
+              <li>Enabled CDS‑based extraction for external BI tools and dashboards.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>SAP Datasphere PoCs</h3>
+            <h4>Architect / Developer</h4>
+            <small>Cloud analytics enablement</small>
+            <ul>
+              <li>Replicated Procurement Open Aging GL report in Datasphere.</li>
+              <li>Built complex data models and analytical views.</li>
+              <li>Conducted internal enablement sessions on Datasphere topics.</li>
+              <li>Demonstrated architecture options for cloud‑based analytics.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Technology Architect – Cognizant Technology Solutions GmbH</h3>
+            <small>October 2023 – March 2026 · Frankfurt, Germany</small>
+            <p>
+              Worked as Technology Architect delivering procurement analytics, BW/4HANA architecture, CDS‑based
+              extractors, and leading a 5–6 member team. Managed 15+ analytical reports, 70+ ADSOs, BW interfaces,
+              delta retention, and complex transformations in a Pharma environment.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Technology Architect / Senior Architect – Cognizant Technology Solutions India</h3>
+            <small>March 2014 – October 2023 · India</small>
+            <p>
+              Led BW/4HANA and BW architectures across Procurement and Finance, integrating Ariba SLP, MDGS, and
+              S/4HANA. Designed multi‑layered data models, complex transformations, and procurement analytics solutions.
+              Drove solution design, documentation, testing, deployment coordination, and mentored teams across
+              multiple projects.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Senior Architect / Technology Architect – Brillio</h3>
+            <small>July 2013 – February 2014</small>
+            <p>
+              Responsible for gathering and analysing supply chain reporting requirements, organizing workshops with
+              business users and sponsors, and designing BW/4HANA front‑end and back‑end solutions for analytics.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Senior Engineer – Collabera</h3>
+            <small>February 2011 – June 2013</small>
+            <p>
+              Designed and developed multi‑dimensional BW models, data extraction, acquisition, and transformation
+              based on functional and technical specifications for various clients.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Senior Software Engineer – Systech Integrators</h3>
+            <small>2009 – 2011</small>
+            <p>
+              Worked as SAP BPS consultant implementing planning applications with FOX functions for 5‑year budget
+              forecasting, building BW data models, and delivering complex long‑term financial planning scenarios.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials (dynamic + feedback form) -->
+      <section id="testimonials">
+        <h2 class="section-title">Testimonials</h2>
+
+        <!-- Approved testimonials will load here -->
+        <div id="testimonialList" class="grid-2"></div>
+
+        <h3 style="margin-top:30px;">Submit Your Feedback</h3>
+        <form id="testimonialForm">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <textarea name="feedback" placeholder="Write your feedback..." required></textarea>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+
+        <p id="testimonialStatus" style="margin-top:10px;color:green;font-weight:bold;"></p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <p><span>Email:</span> <a href="mailto:dbgreddy2@gmail.com">dbgreddy2@gmail.com</a></p>
+            <p><span>Mobile (Germany):</span> +49 15252510171</p>
+            <p><span>Mobile (India):</span> +91 9063485594</p>
+            <p><span>Location:</span> Bad Vilbel, Germany</p>
+            <p>
+              I am available for SAP Technology Architect, BW/4HANA, and analytics roles, especially in Procurement and
+              Finance domains.
+            </p>
+          </div>
+          <div>
+            <form>
+              <input type="text" name="name" placeholder="Your name" />
+              <input type="email" name="email" placeholder="Your email" />
+              <textarea name="message" placeholder="Your message"></textarea>
+              <button type="submit" class="btn btn-primary">Send Message (static demo)</button>
+            </form>
+            <p style="font-size:0.8rem;color:#6b7280;margin-top:0.4rem;">
+              To make this form functional, connect it to a backend service (e.g., Formspree, Netlify Forms, or your own API).
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Balaguravareddy Reddy Duggireddy – SAP Technology Architect</div>
+      <div>Built with HTML &amp; CSS</div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Google Apps Script URL (replace with your deployed Web App URL)
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyv38ieUY6nHNRyC2MYOYDifwkXYd9VO2aj9EsTVZHL7Dcb6X_4xxv7oaZzfb_MlYfi/exec";
+
+    // Load approved testimonials
+    function loadTestimonials() {
+      fetch(scriptURL)
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById("testimonialList");
+          container.innerHTML = "";
+
+          if (!data || data.length === 0) {
+            container.innerHTML = "<p>No testimonials yet.</p>";
+            return;
+          }
+
+          data.forEach(t => {
+            container.innerHTML += `
+              <div class="card">
+                <h3>${t.name}</h3>
+                <p>${t.feedback}</p>
+              </div>
+            `;
+          });
+        })
+        .catch(err => {
+          console.error("Error loading testimonials:", err);
+          document.getElementById("testimonialList").innerHTML =
+            "<p>Unable to load testimonials at the moment.</p>";
+        });
+    }
+
+    // Submit new testimonial
+    document.getElementById("testimonialForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      fetch(scriptURL, { method: "POST", body: formData })
+        .then(res => res.text())
+        .then(() => {
+          document.getElementById("testimonialStatus").innerText = "Feedback submitted!";
+          this.reset();
+        })
+        .catch(err => {
+          console.error("Error submitting testimonial:", err);
+          document.getElementById("testimonialStatus").innerText = "Error submitting feedback.";
+        });
+    });
+
+    // Load testimonials on page load
+    loadTestimonials();
+  </script>
+</body>
+</html>
